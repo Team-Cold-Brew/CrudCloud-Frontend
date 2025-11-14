@@ -1,0 +1,94 @@
+import React, { useEffect, useState } from 'react'
+import {
+  Database,
+  Plus,
+  AlertCircle,
+} from 'lucide-react'
+import { Card, Button, Badge } from '@/components/common'
+import api from '@/utils/api'
+import { ENDPOINTS, ENGINES } from '@/types/constants'
+
+const ENGINE_ICONS = {
+  MySQL: Database,
+  PostgreSQL: Database,
+  MongoDB: Database,
+  Redis: Database,
+  Cassandra: Database,
+  'SQL Server': Database,
+}
+
+export const AvailableEngines = () => {
+  const [engines, setEngines] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchEngines = async () => {
+      try {
+        const response = await api.get(ENDPOINTS.ENGINES.LIST)
+        // Backend returns DbType enum array
+        const engines = Array.isArray(response.data) ? response.data : []
+        setEngines(engines)
+      } catch (err) {
+        console.error('Failed to fetch engines:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchEngines()
+  }, [])
+
+  if (loading) {
+    return <div className="text-center py-12">Loading engines...</div>
+  }
+
+  return (
+    <div className="space-y-6 animate-fadeIn">
+      {/* Header */}
+      <div>
+        <h1 className="text-3xl font-bold text-text-primary">Available Engines</h1>
+        <p className="text-text-secondary mt-1">Select a database engine to create a database</p>
+      </div>
+
+      {/* Engines grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {engines && engines.length > 0 ? (
+          engines.map((engine) => {
+            const Icon = ENGINE_ICONS[engine.name] || Database
+            return (
+              <Card key={engine.id} hover className="group">
+                <div className="flex items-start justify-between mb-4">
+                  <Icon className="w-8 h-8 text-primary group-hover:scale-110 transition-transform" />
+                  <Badge variant={engine.status === 'Available' ? 'success' : 'warning'}>
+                    {engine.status}
+                  </Badge>
+                </div>
+
+                <h3 className="font-semibold text-text-primary mb-1">{engine.name}</h3>
+                <p className="text-text-secondary text-sm mb-3">{engine.description}</p>
+
+                <div className="mb-4 pt-3 border-t border-border">
+                  <p className="text-xs text-text-secondary">
+                    <span className="font-medium">Version:</span> {engine.version}
+                  </p>
+                </div>
+
+                <Button variant="primary" size="sm" className="w-full" disabled={engine.status !== 'Available'}>
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create Database
+                </Button>
+              </Card>
+            )
+          })
+        ) : (
+          <div className="col-span-full py-12">
+            <div className="flex flex-col items-center justify-center">
+              <AlertCircle className="w-12 h-12 text-text-secondary mb-3" />
+              <p className="text-text-secondary">No engines available</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
