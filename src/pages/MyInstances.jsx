@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { Eye, Pause, Play, Trash2, RotateCw, Download, AlertCircle } from 'lucide-react'
 import { Card, Button, Badge } from '@/components/common'
 import { formatRelativeDate, getStatusColor, getStatusIcon } from '@/utils/helpers'
+import { useAuth } from '@/context/AuthContext'
 import api from '@/utils/api'
 import { ENDPOINTS, DATABASE_STATUS } from '@/types/constants'
 
 export const MyDatabases = () => {
+  const { user } = useAuth()
   const [databases, setDatabases] = useState([])
   const [loading, setLoading] = useState(true)
   const [sortBy, setSortBy] = useState('createdAt')
@@ -13,8 +15,11 @@ export const MyDatabases = () => {
   useEffect(() => {
     const fetchDatabases = async () => {
       try {
-        const userId = localStorage.getItem('userId')
-        const response = await api.get(ENDPOINTS.INSTANCES.LIST_USER(userId))
+        if (!user?.userId) {
+          setLoading(false)
+          return
+        }
+        const response = await api.get(ENDPOINTS.INSTANCES.LIST_USER(user.userId))
         setDatabases(response.data)
       } catch (err) {
         console.error('Failed to fetch databases:', err)
@@ -24,7 +29,7 @@ export const MyDatabases = () => {
     }
 
     fetchDatabases()
-  }, [])
+  }, [user?.userId])
 
   const sortedDatabases = [...databases].sort((a, b) => {
     if (sortBy === 'name') return a.engine.localeCompare(b.engine)
@@ -47,7 +52,7 @@ export const MyDatabases = () => {
         <Card className="text-center py-12">
           <AlertCircle className="w-12 h-12 text-text-secondary mx-auto mb-3 opacity-50" />
           <p className="text-text-secondary mb-4">No databases yet</p>
-          <Button variant="primary">
+          <Button variant="primary" onClick={() => window.location.href = '/engines'}>
             Create Your First Database
           </Button>
         </Card>
@@ -70,7 +75,7 @@ export const MyDatabases = () => {
           <h1 className="text-3xl font-bold text-text-primary">My Databases</h1>
           <p className="text-text-secondary mt-1">Manage your databases</p>
         </div>
-        <Button variant="primary">
+        <Button variant="primary" onClick={() => window.location.href = '/engines'}>
           Create Database
         </Button>
       </div>
