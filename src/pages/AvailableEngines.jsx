@@ -8,13 +8,31 @@ import { Card, Button, Badge } from '@/components/common'
 import api from '@/utils/api'
 import { ENDPOINTS, ENGINES } from '@/types/constants'
 
+const ENGINE_VERSIONS = {
+  MySQL: '8.0',
+  PostgreSQL: '15.0',
+  MongoDB: '6.0',
+  Redis: '7.0',
+  Cassandra: '4.0',
+  SQLServer: '2022',
+}
+
+const ENGINE_DESCRIPTIONS = {
+  MySQL: 'Popular open-source relational database',
+  PostgreSQL: 'Advanced open-source relational database',
+  MongoDB: 'NoSQL document-oriented database',
+  Redis: 'In-memory data structure store',
+  Cassandra: 'Highly scalable distributed database',
+  SQLServer: 'Enterprise relational database',
+}
+
 const ENGINE_ICONS = {
   MySQL: Database,
   PostgreSQL: Database,
   MongoDB: Database,
   Redis: Database,
   Cassandra: Database,
-  'SQL Server': Database,
+  SQLServer: Database,
 }
 
 export const AvailableEngines = () => {
@@ -24,9 +42,23 @@ export const AvailableEngines = () => {
   useEffect(() => {
     const fetchEngines = async () => {
       try {
-        const response = await api.get(ENDPOINTS.ENGINES.LIST)
-        // Backend returns DbType enum array
-        const engines = Array.isArray(response.data) ? response.data : []
+        // Fetch availability from backend
+        const availabilityResponse = await api.get(ENDPOINTS.ENGINES.AVAILABILITY)
+        const availabilityData = Array.isArray(availabilityResponse.data) ? availabilityResponse.data : []
+
+        // Map availability data with engine details
+        const engines = availabilityData.map((availability, index) => {
+          const normalizedName = availability.name.replace(/\s+/g, '')
+          return {
+            id: index,
+            name: availability.name,
+            description: ENGINE_DESCRIPTIONS[normalizedName] || 'Database engine',
+            version: ENGINE_VERSIONS[normalizedName] || 'N/A',
+            status: availability.available ? 'Available' : 'Unavailable',
+            available: availability.available,
+            reason: availability.reason,
+          }
+        })
         setEngines(engines)
       } catch (err) {
         console.error('Failed to fetch engines:', err)
@@ -73,7 +105,13 @@ export const AvailableEngines = () => {
                   </p>
                 </div>
 
-                <Button variant="primary" size="sm" className="w-full" disabled={engine.status !== 'Available'}>
+                <Button 
+                  variant="primary" 
+                  size="sm" 
+                  className="w-full" 
+                  disabled={!engine.available}
+                  title={engine.reason}
+                >
                   <Plus className="w-4 h-4 mr-2" />
                   Create Database
                 </Button>
