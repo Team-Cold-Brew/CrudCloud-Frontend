@@ -13,9 +13,12 @@ export const Dashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const userId = localStorage.getItem('userId')
+        if (!user?.userId) {
+          setLoading(false)
+          return
+        }
         const [instances, plan] = await Promise.all([
-          api.get(ENDPOINTS.INSTANCES.LIST_USER(userId)),
+          api.get(ENDPOINTS.INSTANCES.LIST_USER(user.userId)),
           api.get(ENDPOINTS.PLANS.CURRENT),
         ])
         setData({
@@ -30,21 +33,21 @@ export const Dashboard = () => {
     }
 
     fetchData()
-  }, [])
+  }, [user?.userId])
 
   if (loading) {
     return <div className="text-center py-12">Loading...</div>
   }
 
   const usage = data?.instances?.length || 0
-  const limit = data?.plan?.maxInstances || 0
+  const limit = data?.plan?.maxDatabases || 0
   const usagePercent = Math.round((usage / limit) * 100)
 
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-text-primary">Welcome back, {user?.name}!</h1>
+        <h1 className="text-3xl font-bold text-text-primary">Welcome back, {user?.username}!</h1>
         <p className="text-text-secondary mt-1">Manage your database instances</p>
       </div>
 
@@ -53,7 +56,7 @@ export const Dashboard = () => {
         <Card>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-text-secondary text-sm font-medium">Instances</p>
+              <p className="text-text-secondary text-sm font-medium">Databases</p>
               <p className="text-2xl font-bold text-text-primary mt-1">
                 {usage}/{limit}
               </p>
@@ -86,7 +89,7 @@ export const Dashboard = () => {
       {/* Usage indicator */}
       {usage > 0 && (
         <Card>
-          <h3 className="font-semibold text-text-primary mb-3">Instance Usage</h3>
+          <h3 className="font-semibold text-text-primary mb-3">Database Usage</h3>
           <div className="w-full bg-border rounded-full h-2">
             <div
               className="bg-primary h-2 rounded-full transition-all duration-300"
@@ -94,7 +97,7 @@ export const Dashboard = () => {
             />
           </div>
           <p className="text-xs text-text-secondary mt-2">
-            {usage} of {limit} instances used
+            {usage} of {limit} databases used
           </p>
         </Card>
       )}
@@ -107,7 +110,7 @@ export const Dashboard = () => {
             <div>
               <h4 className="font-semibold text-text-primary">Upgrade your plan</h4>
               <p className="text-sm text-text-secondary mt-1">
-                You've reached your instance limit. Upgrade to create more databases.
+                You've reached your database limit. Upgrade to create more databases.
               </p>
               <Button variant="primary" size="sm" className="mt-3">
                 View Plans

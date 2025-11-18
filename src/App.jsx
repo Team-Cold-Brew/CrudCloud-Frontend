@@ -6,7 +6,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 import { Dashboard } from '@/pages/Dashboard'
 import { AvailableEngines } from '@/pages/AvailableEngines'
-import { MyInstances } from '@/pages/MyInstances'
+import { MyDatabases } from '@/pages/MyInstances'
 import { InstanceDetail } from '@/pages/InstanceDetail'
 import { MyPlan } from '@/pages/MyPlan'
 
@@ -35,7 +35,7 @@ const AppRoutes = () => {
       >
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/engines" element={<AvailableEngines />} />
-        <Route path="/instances" element={<MyInstances />} />
+        <Route path="/instances" element={<MyDatabases />} />
         <Route path="/instances/:id" element={<InstanceDetail />} />
         <Route path="/plans" element={<MyPlan />} />
         <Route path="/" element={<Navigate to="/dashboard" replace />} />

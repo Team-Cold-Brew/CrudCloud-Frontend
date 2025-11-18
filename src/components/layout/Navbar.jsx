@@ -59,13 +59,13 @@ export const Navbar = () => {
               className="flex items-center gap-2 p-2 text-text-secondary hover:bg-bg-light rounded-lg transition-colors"
             >
               <User className="w-5 h-5" />
-              <span className="text-sm font-medium hidden sm:inline">{user?.name}</span>
+              <span className="text-sm font-medium hidden sm:inline">{user?.username}</span>
             </button>
 
             {isDropdownOpen && (
               <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-border rounded-lg shadow-lg">
                 <div className="p-3 border-b border-border">
-                  <p className="text-sm font-medium text-text-primary">{user?.name}</p>
+                  <p className="text-sm font-medium text-text-primary">{user?.username}</p>
                   <p className="text-xs text-text-secondary">{user?.email}</p>
                 </div>
                 <button

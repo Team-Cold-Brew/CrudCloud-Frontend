@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
       const response = await api.post(ENDPOINTS.AUTH.LOGIN, { email, password })
       const { token, user } = response.data
       localStorage.setItem('token', token)
-      localStorage.setItem('userId', user.id)
+      localStorage.setItem('userId', user.userId)
       setUser(user)
       return response.data
     } catch (err) {
@@ -58,12 +58,12 @@ export const AuthProvider = ({ children }) => {
       const response = await api.post(ENDPOINTS.AUTH.REGISTER, {
         email,
         password,
-        name,
+        username: name,
         userType,
       })
       const { token, user } = response.data
       localStorage.setItem('token', token)
-      localStorage.setItem('userId', user.id)
+      localStorage.setItem('userId', user.userId)
       setUser(user)
       return response.data
     } catch (err) {

@@ -12,7 +12,7 @@ export const NAV_ITEMS = [
     icon: Database,
   },
   {
-    label: 'My Instances',
+    label: 'My Databases',
     href: '/instances',
     icon: Boxes,
   },
