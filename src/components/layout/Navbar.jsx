@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { useAuth } from '@/context/AuthContext'
 
 export const Navbar = () => {
-  const [isDark, setIsDark] = useState(false)
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const { user, logout } = useAuth()
   const navigate = useNavigate()
@@ -13,6 +13,18 @@ export const Navbar = () => {
   const handleLogout = () => {
     logout()
     navigate('/login')
+  }
+
+  const handleThemeToggle = () => {
+    const newIsDark = !isDark
+    setIsDark(newIsDark)
+    if (newIsDark) {
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('theme', 'light')
+    }
   }
 
   return (
@@ -27,7 +39,7 @@ export const Navbar = () => {
         <div className="flex items-center gap-4 ml-auto">
           {/* Theme toggle */}
           <button
-            onClick={() => setIsDark(!isDark)}
+            onClick={handleThemeToggle}
             className="p-2 text-text-secondary hover:bg-bg-light rounded-lg transition-colors"
             title={isDark ? 'Light mode' : 'Dark mode'}
           >
