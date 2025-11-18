@@ -12,6 +12,7 @@ export const ENDPOINTS = {
   },
   ENGINES: {
     LIST: '/instances/catalog',
+    AVAILABILITY: '/instances/available-engines',
   },
   DATABASES: {
     LIST_USER: (userId) => `/instances/user/${userId}`,

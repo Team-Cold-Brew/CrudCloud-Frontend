@@ -75,7 +75,7 @@ export const RegisterPage = () => {
   const handleOAuthRegister = (provider) => {
     // Store the redirect URL and send code/state to backend
     const redirectUri = `${window.location.origin}/auth/oauth/callback`
-    const oauthUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:8080/api'}${ENDPOINTS.AUTH.OAUTH_LOGIN(provider)}?redirectUri=${encodeURIComponent(redirectUri)}`
+    const oauthUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1'}${ENDPOINTS.AUTH.OAUTH_LOGIN(provider)}?redirectUri=${encodeURIComponent(redirectUri)}`
     window.location.href = oauthUrl
   }
 
