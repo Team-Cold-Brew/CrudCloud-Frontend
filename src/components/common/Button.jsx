@@ -22,6 +22,7 @@ export const Button = React.forwardRef(
       secondary: 'bg-border text-text-primary hover:bg-gray-300 focus:ring-primary disabled:bg-gray-200',
       danger: 'bg-error text-white hover:bg-red-700 focus:ring-error disabled:bg-gray-400',
       ghost: 'text-primary hover:bg-blue-50 focus:ring-primary disabled:text-gray-400',
+      outline: 'border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 focus:ring-primary disabled:bg-gray-200',
     }
 
     const sizes = {

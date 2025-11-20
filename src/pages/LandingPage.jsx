@@ -109,7 +109,7 @@ export const LandingPage = () => {
     },
     {
       name: 'STANDARD',
-      price: '$9.99',
+      price: '$5.000',
       period: '/month',
       instances: '5 instances',
       features: [
@@ -126,7 +126,7 @@ export const LandingPage = () => {
     },
     {
       name: 'PREMIUM',
-      price: '$19.99',
+      price: '$8.000',
       period: '/month',
       instances: '10 instances',
       features: [
@@ -245,6 +245,7 @@ export const LandingPage = () => {
                   variant="outline" 
                   size="lg"
                   onClick={() => window.open('https://docs.cold-brew.crudzaso.com/', '_blank')}
+                  className="border-gray-300 dark:border-gray-600 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800"
                 >
                   <FileText className="w-5 h-5 mr-2" />
                   View Documentation
@@ -407,7 +408,7 @@ export const LandingPage = () => {
 
                   <Button 
                     variant={plan.buttonVariant}
-                    className="w-full"
+                    className={`w-full ${plan.buttonVariant === 'outline' ? 'border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800' : ''}`}
                     onClick={() => navigate('/register')}
                   >
                     {plan.name === 'FREE' ? 'Start Free' : 'Choose Plan'}
