@@ -7,6 +7,7 @@ export const ENDPOINTS = {
     REGISTER: '/auth/register',
     PROFILE: '/auth/profile',
     LOGOUT: '/auth/logout',
+    OAUTH_AUTHORIZE: (provider) => `/auth/oauth/authorize/${provider}`,
     OAUTH_LOGIN: (provider) => `/auth/oauth/login/${provider}`,
     OAUTH_CALLBACK: (provider) => `/auth/oauth/callback/${provider}`,
   },
