@@ -4,6 +4,7 @@ import { Github, Mail, AlertCircle } from 'lucide-react'
 import { Card, Button, Input } from '@/components/common'
 import { useAuth } from '@/context/AuthContext'
 import { ENDPOINTS } from '@/types/constants'
+import api from '@/utils/api'
 
 export const LoginPage = () => {
   const [email, setEmail] = useState('')
@@ -36,11 +37,25 @@ export const LoginPage = () => {
     }
   }
 
-  const handleOAuthLogin = (provider) => {
-    // Store the redirect URL and send code/state to backend
-    const redirectUri = `${window.location.origin}/auth/oauth/callback`
-    const oauthUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:8080/api'}${ENDPOINTS.AUTH.OAUTH_LOGIN(provider)}?redirectUri=${encodeURIComponent(redirectUri)}`
-    window.location.href = oauthUrl
+  const handleOAuthLogin = async (provider) => {
+    try {
+      // Step 1: Get authorization URL from backend
+      // Use simple redirect URI without provider - provider is passed via state or stored separately
+      const redirectUri = `${window.location.origin}/auth/oauth/callback`
+      const response = await api.get(ENDPOINTS.AUTH.OAUTH_AUTHORIZE(provider), {
+        params: { redirectUri }
+      })
+      
+      if (response.data?.authorizationUrl) {
+        // Step 2: Redirect to OAuth provider
+        window.location.href = response.data.authorizationUrl
+      } else {
+        setErrors({ submit: 'Failed to get authorization URL' })
+      }
+    } catch (err) {
+      console.error('OAuth authorization error:', err)
+      setErrors({ submit: 'Failed to initiate OAuth login' })
+    }
   }
 
   return (
