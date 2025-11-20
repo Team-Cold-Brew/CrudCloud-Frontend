@@ -38,6 +38,7 @@ const ENGINE_ICONS = {
 export const AvailableEngines = () => {
   const [engines, setEngines] = useState([])
   const [loading, setLoading] = useState(true)
+  const [creatingEngine, setCreatingEngine] = useState(null)
 
   useEffect(() => {
     const fetchEngines = async () => {
@@ -69,6 +70,43 @@ export const AvailableEngines = () => {
 
     fetchEngines()
   }, [])
+
+  const handleCreateDatabase = async (engine) => {
+    try {
+      setCreatingEngine(engine.name)
+      const token = localStorage.getItem('token')
+      const userId = localStorage.getItem('userId')
+
+      if (!userId) {
+        console.error('User ID not found in localStorage')
+        return
+      }
+
+      // Map engine name to DbType enum
+      const dbTypeMap = {
+        'MySQL': 'MYSQL',
+        'PostgreSQL': 'POSTGRESQL',
+        'MongoDB': 'MONGODB',
+        'Redis': 'REDIS',
+        'Cassandra': 'CASSANDRA',
+        'SQLServer': 'SQLSERVER',
+      }
+
+      const payload = {
+        userId: parseInt(userId),
+        dbType: dbTypeMap[engine.name],
+        name: `${engine.name}-instance`,
+      }
+
+      const response = await api.post(ENDPOINTS.DATABASES.CREATE, payload)
+      console.log('Database created successfully:', response.data)
+      // TODO: Navigate to instance details or show success message
+    } catch (err) {
+      console.error('Failed to create database:', err)
+    } finally {
+      setCreatingEngine(null)
+    }
+  }
 
   if (loading) {
     return <div className="text-center py-12">Loading engines...</div>
@@ -109,11 +147,12 @@ export const AvailableEngines = () => {
                   variant="primary" 
                   size="sm" 
                   className="w-full" 
-                  disabled={!engine.available}
+                  disabled={!engine.available || creatingEngine === engine.name}
+                  onClick={() => handleCreateDatabase(engine)}
                   title={engine.reason}
                 >
                   <Plus className="w-4 h-4 mr-2" />
-                  Create Database
+                  {creatingEngine === engine.name ? 'Creating...' : 'Create Database'}
                 </Button>
               </Card>
             )
