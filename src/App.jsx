@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from '@/context/AuthContext'
 import { LayoutDashboard } from '@/components/layout'
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { OAuthCallback } from '@/pages/OAuthCallback'
 import { Dashboard } from '@/pages/Dashboard'
 import { AvailableEngines } from '@/pages/AvailableEngines'
 import { MyDatabases } from '@/pages/MyInstances'
@@ -25,6 +26,7 @@ const AppRoutes = () => {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/auth/oauth/callback" element={<OAuthCallback />} />
 
       <Route
         element={
